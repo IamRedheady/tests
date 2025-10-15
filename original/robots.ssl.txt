@@ -1,0 +1,22 @@
+User-agent: Yandex
+Disallow: /manager/
+Disallow: /assets/components/
+Disallow: /core/
+Disallow: /connectors/
+Disallow: /index.php
+Disallow: /index.html
+Disallow: /index
+Disallow: *?
+
+User-agent: *
+Disallow: /manager/
+Disallow: /assets/components/
+Disallow: /core/
+Disallow: /connectors/
+Disallow: /index.php
+Disallow: /index.html
+Disallow: /index
+Disallow: *?
+
+Host: https://poselki-zmo.ru/
+Sitemap: https://poselki-zmo.ru/sitemap.xml
