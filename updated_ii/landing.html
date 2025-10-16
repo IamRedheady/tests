@@ -2,100 +2,242 @@
 <html lang="ru">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Земельные участки в коттеджных посёлках у леса и озера от 2.6 млн • 45 мин от МКАД</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Земельные участки в жилых и готовых коттеджных посёлках у леса и озера от 2.6 млн 45 мин. от МКАД</title>
     <meta name="description"
-        content="Готовые коттеджные посёлки в 45 минутах от МКАД с полной инфраструктурой. 8+ поселков на выбор. Рассрочка без %. Ипотека от банков-партнеров.">
+        content="До конца месяца участки в жилых и готовых КП в лесу от 2.6 млн + постройте дом всего за 8.9 млн! 8 уникальных посёлков, рассрочка без %, ипотека. 45 минут от МКАД.">
     <meta name="keywords"
-        content="коттеджные посёлки, земельные участки, загородная недвижимость, Подмосковье, рассрочка без процентов">
+        content="земельные участки, коттеджные посёлки, загородная недвижимость, лес, озеро, рассрочка, ипотека, Подмосковье">
 
+    <!-- Favicon -->
     <link rel="icon" href="assets/template/img/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/template/img/favicon/apple-touch-icon-180x180.png">
 
-    <!-- Bootstrap CSS -->
+    <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <!-- WOW CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Custom CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
     <style>
         :root {
-            --primary-color: #2ecc71;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
+            --primary-color: #2c5530;
+            --secondary-color: #4a7c59;
+            --accent-color: #8fbc8f;
             --text-dark: #2c3e50;
             --text-light: #7f8c8d;
             --bg-light: #f8f9fa;
+            --bg-dark: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: var(--text-dark);
+            overflow-x: hidden;
         }
 
-        .hero-section {
-            background: linear-gradient(135deg, rgba(46, 204, 113, 0.9), rgba(52, 152, 219, 0.9)), url('assets/upload/gallery/foto-12.jpg');
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(44, 85, 48, 0.1);
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.99);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            transition: var(--transition);
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 600;
+            margin: 0 15px;
+            transition: var(--transition);
+            position: relative;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            text-shadow: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .phone-link {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .phone-link:hover {
+            color: var(--secondary-color) !important;
+            text-shadow: none;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/upload/gallery/foto-12.jpg');
             background-size: cover;
             background-position: center;
-            min-height: 100vh;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(44, 85, 48, 0.8), rgba(74, 124, 89, 0.6));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .lead {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .hero-features li {
+            padding: 8px 0;
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
         }
 
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-            margin-bottom: 2rem;
-        }
-
-        .btn-primary-custom {
-            background: var(--primary-color);
-            border: none;
-            padding: 15px 30px;
+        .hero-features li i {
+            color: var(--accent-color);
+            margin-right: 10px;
             font-size: 1.2rem;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 15px 35px;
+            border-radius: var(--border-radius);
             font-weight: 600;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 1.1rem;
+            margin: 10px;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .btn-primary-custom:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(143, 188, 143, 0.4);
+            color: white;
         }
 
-        .btn-outline-custom {
+        .btn-hero-outline {
+            background: transparent;
             border: 2px solid white;
             color: white;
-            background: transparent;
-            padding: 15px 30px;
-            font-size: 1.2rem;
+            padding: 15px 35px;
+            border-radius: var(--border-radius);
             font-weight: 600;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 1.1rem;
+            margin: 10px;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .btn-outline-custom:hover {
+        .btn-hero-outline:hover {
             background: white;
             color: var(--primary-color);
-            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
         }
 
         .section-title {
@@ -103,26 +245,144 @@
             font-weight: 700;
             color: var(--text-dark);
             margin-bottom: 1rem;
+            text-align: center;
         }
 
         .section-subtitle {
             font-size: 1.2rem;
             color: var(--text-light);
+            text-align: center;
             margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Objection Section */
+        .objection {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .objection h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .objection .lead {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .objection-points {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .objection-points li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .objection-points li i {
+            color: #ff6b6b;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: var(--bg-light);
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Catalog Section */
+        .catalog {
+            background: white;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .filter-tab {
+            background: var(--bg-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--primary-color);
+            color: white;
         }
 
         .village-card {
             background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             margin-bottom: 2rem;
+            height: 100%;
         }
 
         .village-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
 
         .village-image {
@@ -136,30 +396,35 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            background: var(--accent-color);
+            background: var(--primary-color);
             color: white;
-            padding: 5px 15px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 0.8rem;
             font-weight: 600;
         }
 
         .village-content {
-            padding: 2rem;
+            padding: 1.5rem;
         }
 
         .village-title {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
             color: var(--text-dark);
+        }
+
+        .village-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
             margin-bottom: 1rem;
         }
 
-        .village-price {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
+        .village-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
         }
 
         .village-features {
@@ -170,176 +435,146 @@
 
         .village-features li {
             padding: 5px 0;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .village-features li i {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+
+        .village-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .village-cta {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .village-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: var(--bg-light);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .testimonial-info h5 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .testimonial-info p {
+            margin: 0;
+            font-size: 0.9rem;
             color: var(--text-light);
         }
 
-        .village-features li:before {
-            content: "✓";
-            color: var(--primary-color);
-            font-weight: bold;
-            margin-right: 10px;
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
         }
 
-        .filter-section {
-            background: var(--bg-light);
-            padding: 2rem 0;
-            margin-bottom: 3rem;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
         }
 
-        .filter-btn {
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
             background: white;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            padding: 10px 20px;
-            border-radius: 25px;
-            margin: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stats-section {
-            background: var(--primary-color);
-            color: white;
-            padding: 4rem 0;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
         }
 
         .stat-number {
             font-size: 3rem;
             font-weight: 700;
+            color: var(--primary-color);
             margin-bottom: 0.5rem;
         }
 
-        .testimonial-card {
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-
-        .testimonial-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background-size: cover;
-            background-position: center;
-            margin-bottom: 1rem;
-        }
-
-        .faq-item {
-            background: white;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-bottom: 1px solid #eee;
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem 1.5rem;
+        .stat-label {
             color: var(--text-light);
-            display: none;
+            font-size: 1.1rem;
         }
 
-        .faq-answer.show {
-            display: block;
-        }
-
-        .form-section {
+        /* Quiz Section */
+        .quiz {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
-            padding: 4rem 0;
         }
 
-        .form-control-custom {
-            border: none;
-            border-radius: 10px;
-            padding: 15px 20px;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-control-custom:focus {
-            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.3);
-            border: none;
-        }
-
-        .fixed-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .navbar-brand {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color) !important;
-        }
-
-        .nav-link {
-            color: var(--text-dark) !important;
-            font-weight: 500;
-            margin: 0 10px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-        }
-
-        .contact-info {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .quiz-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
             color: var(--text-dark);
-            text-decoration: none;
-        }
-
-        .contact-item:hover {
-            color: var(--primary-color);
-        }
-
-        .quiz-section {
-            background: var(--bg-light);
-            padding: 4rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(44, 85, 48, 0.1);
         }
 
         .quiz-step {
@@ -350,832 +585,928 @@
             display: block;
         }
 
-        .quiz-progress {
-            height: 10px;
-            background: #e9ecef;
-            border-radius: 5px;
-            margin-bottom: 2rem;
-        }
-
-        .quiz-progress-bar {
-            height: 100%;
-            background: var(--primary-color);
-            border-radius: 5px;
-            transition: width 0.3s ease;
-        }
-
-        .quiz-option {
-            background: white;
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .quiz-option:hover {
-            border-color: var(--primary-color);
-            background: rgba(46, 204, 113, 0.1);
-        }
-
-        .quiz-option.selected {
-            border-color: var(--primary-color);
-            background: rgba(46, 204, 113, 0.1);
-        }
-
-        .result-card {
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-            border-left: 5px solid var(--primary-color);
-        }
-
-        .result-title {
-            font-size: 1.3rem;
+        .quiz-question {
+            font-size: 1.5rem;
             font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
             color: var(--text-dark);
-            margin-bottom: 1rem;
+            text-shadow: none;
         }
 
-        .result-description {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .result-features {
+        .quiz-options {
             list-style: none;
             padding: 0;
         }
 
-        .result-features li {
-            padding: 5px 0;
-            color: var(--text-light);
+        .quiz-option {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .result-features li:before {
-            content: "✓";
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(44, 85, 48, 0.1);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(44, 85, 48, 0.1);
+        }
+
+        .quiz-progress {
+            background: var(--bg-light);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: white;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-question h5 {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-shadow: none;
+        }
+
+        .faq-icon {
             color: var(--primary-color);
-            font-weight: bold;
-            margin-right: 10px;
+            font-size: 1.2rem;
+            transition: var(--transition);
         }
 
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
 
-            .hero-subtitle {
-                font-size: 1.2rem;
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta .lead {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .cta-features li {
+            padding: 8px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-features li i {
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 85, 48, 0.25);
+        }
+
+        .form-check {
+            margin-bottom: 1rem;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        /* Text contrast improvements */
+        .navbar-brand {
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        .quiz-container h2 {
+            color: var(--text-dark) !important;
+            font-weight: 700;
+            text-shadow: none;
+        }
+
+        .quiz-container .lead {
+            color: var(--text-light) !important;
+            font-weight: 500;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-answer p {
+            color: var(--text-dark);
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
             }
 
             .section-title {
                 font-size: 2rem;
             }
 
-            .contact-info {
-                flex-direction: column;
-                gap: 1rem;
+            .hero-features,
+            .cta-features {
+                text-align: left;
             }
 
-            .village-card {
-                margin-bottom: 1rem;
+            .filter-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-tab {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .quiz-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .quiz-question {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading States */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Fixed Header -->
-    <nav class="fixed-header">
+    <!-- Header -->
+    <header class="header" id="header">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-3">
-                    <a class="navbar-brand" href="#home">Земля МО</a>
-                </div>
-                <div class="col-md-6">
-                    <ul class="nav justify-content-center">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#villages">Посёлки</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#infrastructure">Инфраструктура</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#testimonials">Отзывы</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#quiz">Подбор</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#contact">Контакты</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <div class="contact-info">
-                        <a href="tel:+74951234567" class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>+7 (495) 123-45-67</span>
-                        </a>
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#hero">
+                        <img src="assets/template/img/logo.svg" alt="Земля МО">
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#catalog">Посёлки</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#benefits">Преимущества</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#social-proof">Отзывы</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#faq">FAQ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#contacts">Контакты</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex align-items-center">
+                            <a href="tel:+79587569326" class="phone-link me-3">
+                                <i class="fas fa-phone"></i> 8 (958) 756-93-26
+                            </a>
+                            <a href="#cta" class="btn-primary-custom">Получить скидку</a>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section">
+    <section class="hero" id="hero">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <h1 class="hero-title animate__animated animate__fadeInUp">
-                        Участки у леса и озера от 2.6 млн
-                    </h1>
-                    <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
-                        Готовые коттеджные посёлки в 45 минутах от МКАД с полной инфраструктурой
-                    </p>
-                    <div class="row mb-4 animate__animated animate__fadeInUp animate__delay-2s">
-                        <div class="col-md-4">
-                            <div class="d-flex align-items-center text-white mb-2">
-                                <i class="fas fa-check-circle me-2"></i>
-                                <span>8+ поселков на выбор</span>
-                            </div>
+                    <div class="hero-content" data-aos="fade-up">
+                        <h1>До конца месяца участки в жилых и готовых КП в лесу от 2.6 млн + постройте дом всего за 8.9
+                            млн!</h1>
+                        <p class="lead">СОХРАНИТЕ МАКСИМАЛЬНУЮ СКИДКУ НА ВАШУ ЗАГОРОДНУЮ МЕЧТУ - приезжайте на экскурсию
+                            и выберите себе участок!</p>
+
+                        <ul class="hero-features">
+                            <li><i class="fas fa-check"></i> Коттеджные посёлки с пляжем, SPA, ресторанами,
+                                фитнес-клубом, банным комплексом</li>
+                            <li><i class="fas fa-check"></i> В 45 минут от МКАД по Симферопольскому шоссе или трассе
+                                М4-Дон</li>
+                            <li><i class="fas fa-check"></i> 8 уникальных посёлков на выбор</li>
+                            <li><i class="fas fa-check"></i> Рассрочка без % и ипотека</li>
+                        </ul>
+
+                        <div class="hero-buttons">
+                            <a href="#cta" class="btn-hero">Получить скидку на покупку</a>
+                            <a href="#catalog" class="btn-hero-outline">Посмотреть все посёлки</a>
                         </div>
-                        <div class="col-md-4">
-                            <div class="d-flex align-items-center text-white mb-2">
-                                <i class="fas fa-check-circle me-2"></i>
-                                <span>Рассрочка без процентов</span>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="d-flex align-items-center text-white mb-2">
-                                <i class="fas fa-check-circle me-2"></i>
-                                <span>Ипотека от банков-партнеров</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="animate__animated animate__fadeInUp animate__delay-3s">
-                        <a href="#contact" class="btn btn-primary-custom me-3">Получить презентацию</a>
-                        <a href="#villages" class="btn btn-outline-custom">Посмотреть все посёлки</a>
-                    </div>
-                    <div class="mt-3 animate__animated animate__fadeInUp animate__delay-4s">
-                        <small class="text-white">🔥 До конца месяца максимальная скидка на загородную мечту</small>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Not Wait Section -->
-    <section class="py-5 bg-light">
+    <!-- Objection Section -->
+    <section class="objection section" id="objection">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h2 class="section-title">Почему нельзя откладывать покупку участка?</h2>
-                    <p class="section-subtitle">Цены на землю в Подмосковье растут каждый год</p>
-                    <ul class="list-unstyled">
-                        <li class="mb-3">
-                            <i class="fas fa-arrow-up text-danger me-2"></i>
-                            <strong>Земля в экологически чистых районах становится дефицитом</strong>
-                        </li>
-                        <li class="mb-3">
-                            <i class="fas fa-clock text-warning me-2"></i>
-                            <strong>Инфраструктура в готовых поселках экономит годы ожидания</strong>
-                        </li>
-                        <li class="mb-3">
-                            <i class="fas fa-percentage text-success me-2"></i>
-                            <strong>Рассрочка без процентов действует ограниченное время</strong>
-                        </li>
-                        <li class="mb-3">
-                            <i class="fas fa-chart-line text-primary me-2"></i>
-                            <strong>Близость к МКАД обеспечивает постоянную ликвидность</strong>
-                        </li>
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2>Боитесь, что загородная жизнь — это только мечты?</h2>
+                    <p class="lead">Многие думают, что участок в лесу — это дорого и неудобно</p>
+
+                    <ul class="objection-points">
+                        <li><i class="fas fa-times"></i> Продолжаете жить в шумном городе без природы</li>
+                        <li><i class="fas fa-times"></i> Тратите время на дорогу до дачи каждый выходной</li>
+                        <li><i class="fas fa-times"></i> Дети растут без чистого воздуха и пространства для игр</li>
                     </ul>
-                    <a href="#contact" class="btn btn-primary-custom">Забронировать участок со скидкой</a>
                 </div>
-                <div class="col-lg-6">
-                    <div class="text-center">
-                        <img src="assets/cache_image/assets/upload/gallery/GFC/dsc-3918_800x800_5a7.jpg"
-                            alt="Красивый пейзаж поселка Green Forest" class="img-fluid rounded shadow">
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="assets/upload/gallery/foto-12.jpg" alt="Городской шум" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits section" id="benefits">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Почему нам доверяют 3500+ семей</h2>
+                <p class="section-subtitle">20+ лет создаём комфортную загородную жизнь</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Полные коммуникации</h4>
+                        <p>Свет, вода, газ, асфальт, интернет — всё готово к заселению</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Собственная безопасность</h4>
+                        <p>Круглосуточная охрана и сервисная компания</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h4>Уникальная экология</h4>
+                        <p>Хвойные леса, озёра, заповедники — чистейший воздух</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h4>Выгодные условия</h4>
+                        <p>Рассрочка без %, ипотека, скидки до конца месяца</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>45 минут от МКАД</h4>
+                        <p>Быстрая дорога по Симферопольскому шоссе и М4-Дон</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Всё для жизни</h4>
+                        <p>Рестораны, SPA, фитнес, детские площадки, пляжи</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Advantages Section -->
-    <section class="py-5">
+    <!-- Catalog Section -->
+    <section class="catalog section" id="catalog">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title">Почему выбирают нас</h2>
-                <p class="section-subtitle">20+ лет опыта и 3500+ довольных покупателей</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-hard-hat fa-3x text-primary"></i>
-                        </div>
-                        <h4>20+ лет опыта</h4>
-                        <p class="text-muted">С 2003 года построили 30+ поселков</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-users fa-3x text-primary"></i>
-                        </div>
-                        <h4>3500+ довольных семей</h4>
-                        <p class="text-muted">Создали среду для гармоничной жизни</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-tree fa-3x text-primary"></i>
-                        </div>
-                        <h4>Уникальные локации</h4>
-                        <p class="text-muted">Лес, реки, озера в 45 мин от МКАД</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-cogs fa-3x text-primary"></i>
-                        </div>
-                        <h4>Полная инфраструктура</h4>
-                        <p class="text-muted">Свет, газ, вода, дороги, интернет</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Villages Catalog Section -->
-    <section id="villages" class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title">Выберите подходящий посёлок</h2>
-                <p class="section-subtitle">8+ готовых поселков с полной инфраструктурой</p>
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" style="color: #000;">Выберите свой идеальный посёлок</h2>
+                <p class="section-subtitle">8 уникальных посёлков от 2.3 до 5 млн рублей</p>
             </div>
 
             <!-- Filters -->
-            <div class="filter-section">
-                <div class="container">
-                    <div class="text-center mb-4">
-                        <h4>Фильтры</h4>
-                    </div>
-                    <div class="text-center">
-                        <button class="filter-btn active" data-filter="all">Все посёлки</button>
-                        <button class="filter-btn" data-filter="business">Бизнес-класс</button>
-                        <button class="filter-btn" data-filter="eco">Эко-проекты</button>
-                        <button class="filter-btn" data-filter="forest">Лесные</button>
-                        <button class="filter-btn" data-filter="river">Речные</button>
-                        <button class="filter-btn" data-filter="price-low">До 2.8 млн</button>
-                        <button class="filter-btn" data-filter="price-high">От 2.8 млн</button>
-                    </div>
-                </div>
+            <div class="filter-tabs mb-5" data-aos="fade-up">
+                <button class="filter-tab active" data-filter="all">Все посёлки</button>
+                <button class="filter-tab" data-filter="eco">Эко-посёлки</button>
+                <button class="filter-tab" data-filter="forest">Лесные</button>
+                <button class="filter-tab" data-filter="river">Речные</button>
+                <button class="filter-tab" data-filter="premium">Премиум</button>
             </div>
 
-            <!-- Villages Grid -->
-            <div class="row" id="villages-grid">
+            <!-- Village Cards -->
+            <div class="row g-4" id="village-grid">
                 <!-- Shelkovo Eco Club -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="business river" data-price="low">
+                <div class="col-lg-4 col-md-6 village-item" data-category="eco" data-aos="fade-up" data-aos-delay="100">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/SHEC/dsc00115_800x800_5a7.jpg')">
-                            <div class="village-badge">Популярный</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/SHEC/3453453453_800x800_5a7.jpg')">
+                            <div class="village-badge">Хит продаж</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">Shelkovo Eco Club</h3>
-                            <div class="village-price">от 2.6 млн руб.</div>
-                            <p class="text-muted mb-3">Поселки на берегу реки Лопасня в хвойном лесу с панорамными
-                                видами</p>
+                            <h4 class="village-title">Shelkovo Eco Club — река + лес</h4>
+                            <p class="village-category">Эко-бизнес</p>
+                            <p class="village-description">Коттеджные поселки бизнес-класса на берегу реки Лопасня в
+                                окружении лесного хвойного массива. Панорамный вид на речные берега и родниковое озеро.
+                            </p>
+
                             <ul class="village-features">
-                                <li>Панорамные виды на реку и озеро</li>
-                                <li>Хвойный лес</li>
-                                <li>Река, 2 озера, 2 пляжа</li>
-                                <li>Рассрочка без %, ипотека</li>
+                                <li><i class="fas fa-check"></i> Цена: от 2.3 млн руб.</li>
+                                <li><i class="fas fa-check"></i> Река, 2 озера, 2 пляжа</li>
+                                <li><i class="fas fa-check"></i> Полные коммуникации</li>
+                                <li><i class="fas fa-check"></i> Рассрочка без %, ипотека</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100"
-                                data-village="Shelkovo Eco Club">Узнать подробнее</a>
+
+                            <div class="village-price">от 2.3 млн ₽</div>
+                            <button class="village-cta" data-village="Shelkovo Eco Club">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Green Forest -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="business forest" data-price="low">
+                <div class="col-lg-4 col-md-6 village-item" data-category="forest premium" data-aos="fade-up"
+                    data-aos-delay="200">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/GFC/dsc-3918_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #f39c12;">Хит продаж</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/GFC/!001-0509_800x800_5a7.jpg')">
+                            <div class="village-badge">Бизнес-класс</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">Green Forest</h3>
-                            <div class="village-price">от 2.6 млн руб.</div>
-                            <p class="text-muted mb-3">Поселки в хвойном лесу на границе заповедника с полной
-                                инфраструктурой</p>
+                            <h4 class="village-title">Green Forest — заповедник + комфорт</h4>
+                            <p class="village-category">Лесной-бизнес</p>
+                            <p class="village-description">Посёлки в хвойном лесу на границе с заповедником. Вся
+                                инфраструктура для комфортной жизни: детские площадки, фитнес-центр, банный комплекс,
+                                озёра с пляжами.</p>
+
                             <ul class="village-features">
-                                <li>Заповедная зона</li>
-                                <li>Полная инфраструктура</li>
-                                <li>Детские площадки, фитнес, баня</li>
-                                <li>Озеро с пляжем, рыбалка</li>
+                                <li><i class="fas fa-check"></i> Цена: от 2.9 млн руб.</li>
+                                <li><i class="fas fa-check"></i> 4 озера, 3 пляжа</li>
+                                <li><i class="fas fa-check"></i> Полные коммуникации</li>
+                                <li><i class="fas fa-check"></i> Ипотека и рассрочка без%</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="Green Forest">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 2.9 млн ₽</div>
+                            <button class="village-cta" data-village="Green Forest">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- River Park -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="eco river" data-price="low">
+                <div class="col-lg-4 col-md-6 village-item" data-category="river" data-aos="fade-up"
+                    data-aos-delay="300">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/River/5240209518640619293_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #9b59b6;">Новинка</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/River/5240209518640619290_800x800_5a7.jpg')">
+                            <div class="village-badge">Речной</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">River Park</h3>
-                            <div class="village-price">от 2.6 млн руб.</div>
-                            <p class="text-muted mb-3">Новый проект на берегу реки в хвойном лесу всего в 5 минутах от
-                                МКАД</p>
+                            <h4 class="village-title">River Park — жизнь у воды</h4>
+                            <p class="village-category">Речной</p>
+                            <p class="village-description">Посёлок у реки с развитой инфраструктурой для комфортной
+                                жизни. Идеально подходит для любителей водных видов спорта и рыбалки.</p>
+
                             <ul class="village-features">
-                                <li>5 мин от МКАД</li>
-                                <li>Река и лес</li>
-                                <li>Единый стиль</li>
-                                <li>Ипотека, рассрочка без%</li>
+                                <li><i class="fas fa-check"></i> Цена: от 2.6 млн руб.</li>
+                                <li><i class="fas fa-check"></i> Выход к реке</li>
+                                <li><i class="fas fa-check"></i> Полные коммуникации</li>
+                                <li><i class="fas fa-check"></i> Рассрочка и ипотека</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="River Park">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 2.6 млн ₽</div>
+                            <button class="village-cta" data-village="River Park">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Greenwood -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="forest" data-price="high">
+                <div class="col-lg-4 col-md-6 village-item" data-category="forest premium" data-aos="fade-up"
+                    data-aos-delay="400">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/GFC/dji-0089-mini_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #e74c3c;">Эксклюзив</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/dji-0007_800x800_5a7.jpg')">
+                            <div class="village-badge">Премиум</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">Greenwood</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Поселок в сосновом лесу площадью более 450 Га с 3 озерами</p>
+                            <h4 class="village-title">Greenwood — 450 Га соснового леса</h4>
+                            <p class="village-category">Лесной премиум</p>
+                            <p class="village-description">Посёлок в Ступинском районе, полностью окружен сосновым лесом
+                                общей площадью более 450 Га. Разнообразная инфраструктура отдыха, спорта и развлечений.
+                            </p>
+
                             <ul class="village-features">
-                                <li>450+ Га леса</li>
-                                <li>3 озера, свой пляж</li>
-                                <li>45 мин от МКАД</li>
-                                <li>Рассрочка без%, ипотека</li>
+                                <li><i class="fas fa-check"></i> Цена: от 5 млн руб.</li>
+                                <li><i class="fas fa-check"></i> 450 Га соснового леса</li>
+                                <li><i class="fas fa-check"></i> 45 минут от МКАД</li>
+                                <li><i class="fas fa-check"></i> Полные коммуникации</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="Greenwood">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 5 млн ₽</div>
+                            <button class="village-cta" data-village="Greenwood">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- River Wood -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="eco river" data-price="high">
+                <div class="col-lg-4 col-md-6 village-item" data-category="eco" data-aos="fade-up" data-aos-delay="500">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/River/5240209518640619294_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #2ecc71;">Активный отдых</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/dsc04119_800x800_5a7.jpg')">
+                            <div class="village-badge">Новинка</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">River Wood</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Эко-проект для любителей активного образа жизни с максимальной
-                                спортивной инфраструктурой</p>
+                            <h4 class="village-title">River Wood — активный образ жизни</h4>
+                            <p class="village-category">Эко-спорт</p>
+                            <p class="village-description">Новый эко-проект для любителей активного образа жизни.
+                                Площадки для баскетбола, футбола, пляжного волейбола, прокат лодок, байдарок и
+                                велосипедов, теннисный корт, 3 пляжа.</p>
+
                             <ul class="village-features">
-                                <li>Спортивная инфраструктура</li>
-                                <li>Баскетбол, футбол, волейбол</li>
-                                <li>Прокат лодок, байдарок</li>
-                                <li>3 пляжа, теннис, workout</li>
+                                <li><i class="fas fa-check"></i> Цена: от 2.9 млн руб.</li>
+                                <li><i class="fas fa-check"></i> Спортивные площадки</li>
+                                <li><i class="fas fa-check"></i> Прокат оборудования</li>
+                                <li><i class="fas fa-check"></i> 3 пляжа для купания</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="River Wood">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 2.9 млн ₽</div>
+                            <button class="village-cta" data-village="River Wood">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- White Park -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="forest" data-price="high">
+                <div class="col-lg-4 col-md-6 village-item" data-category="forest" data-aos="fade-up"
+                    data-aos-delay="600">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/whatsapp-image-2024-09-24-at-10.26.44_800x800_2a7.jpeg')">
-                            <div class="village-badge" style="background: #34495e;">Безопасность</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/36_800x800_5a7.jpg')">
+                            <div class="village-badge">Лесной</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">White Park</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Поселок в березовом лесу с экосистемным подходом и собственной
-                                охраной</p>
+                            <h4 class="village-title">White Park — берёзовый лес</h4>
+                            <p class="village-category">Лесной</p>
+                            <p class="village-description">Лесной посёлок в окружении березового леса. Сформирован по
+                                принципу экосистемы, где есть всё необходимое для комфортного и безопасного проживания.
+                            </p>
+
                             <ul class="village-features">
-                                <li>Березовый лес</li>
-                                <li>Экосистемный подход</li>
-                                <li>Своя охрана</li>
-                                <li>Рассрочка и ипотека</li>
+                                <li><i class="fas fa-check"></i> Цена: от 2.6 млн руб.</li>
+                                <li><i class="fas fa-check"></i> Берёзовый лес</li>
+                                <li><i class="fas fa-check"></i> Принцип экосистемы</li>
+                                <li><i class="fas fa-check"></i> Полные коммуникации</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="White Park">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 2.6 млн ₽</div>
+                            <button class="village-cta" data-village="White Park">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Beketovo Park -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="business" data-price="high">
+                <div class="col-lg-4 col-md-6 village-item" data-category="premium" data-aos="fade-up"
+                    data-aos-delay="700">
                     <div class="village-card">
                         <div class="village-image"
                             style="background-image: url('assets/cache_image/assets/upload/gallery/beketovo/dji-0014-kopiya_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #3498db;">Удобно</div>
+                            <div class="village-badge">Премиум</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">Beketovo Park</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Поселок между двумя трассами с собственной службой безопасности
-                            </p>
-                            <ul class="village-features">
-                                <li>Удобная доступность</li>
-                                <li>Между двумя трассами</li>
-                                <li>Служба безопасности</li>
-                                <li>45 мин от МКАД</li>
-                            </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="Beketovo Park">Узнать
-                                подробнее</a>
-                        </div>
-                    </div>
-                </div>
+                            <h4 class="village-title">Beketovo Park — безопасность + комфорт</h4>
+                            <p class="village-category">Лесной премиум</p>
+                            <p class="village-description">Удобно расположен между Симферопольским шоссе и трассой
+                                М4-Дон в 68 км от МКАД. Служба безопасности и сервисная компания обеспечивают
+                                безопасность и комфорт.</p>
 
-                <!-- Panorama River -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="forest river" data-price="high">
-                    <div class="village-card">
-                        <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/PR/0001-357_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #27ae60;">Экология</div>
-                        </div>
-                        <div class="village-content">
-                            <h3 class="village-title">Panorama River</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Поселок в биосферном заповеднике с высокими соснами и елями на
-                                участках</p>
                             <ul class="village-features">
-                                <li>Биосферный заповедник</li>
-                                <li>Высокие деревья на участках</li>
-                                <li>Река Лопасня</li>
-                                <li>45 мин от МКАД</li>
+                                <li><i class="fas fa-check"></i> Цена: от 4.8 млн руб.</li>
+                                <li><i class="fas fa-check"></i> 45 минут от МКАД</li>
+                                <li><i class="fas fa-check"></i> Служба безопасности</li>
+                                <li><i class="fas fa-check"></i> Сервисная компания</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="Panorama River">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 4.8 млн ₽</div>
+                            <button class="village-cta" data-village="Beketovo Park">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Green Park -->
-                <div class="col-lg-4 col-md-6 village-item" data-category="forest" data-price="high">
+                <div class="col-lg-4 col-md-6 village-item" data-category="forest premium" data-aos="fade-up"
+                    data-aos-delay="800">
                     <div class="village-card">
                         <div class="village-image"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/PR/park-dlya-progulok-i-otdyixa_800x800_5a7.jpg')">
-                            <div class="village-badge" style="background: #16a085;">Природа</div>
+                            style="background-image: url('assets/cache_image/assets/upload/gallery/PR/lesnoj-park-s-infrasturkturoj_800x800_ce2.png')">
+                            <div class="village-badge">Премиум</div>
                         </div>
                         <div class="village-content">
-                            <h3 class="village-title">Green Park</h3>
-                            <div class="village-price">от 2.9 млн руб.</div>
-                            <p class="text-muted mb-3">Поселки в биосферном заповеднике с собственным озером и высокими
-                                деревьями</p>
+                            <h4 class="village-title">Green Park — биосферный заповедник</h4>
+                            <p class="village-category">Лесной премиум</p>
+                            <p class="village-description">Посёлки в хвойном лесу в окружении биосферного заповедника.
+                                На каждом участке растут сосны и ели высотой до 15 метров.</p>
+
                             <ul class="village-features">
-                                <li>Биосферный заповедник</li>
-                                <li>Собственное озеро</li>
-                                <li>Высокие деревья</li>
-                                <li>Рассрочка и ипотека</li>
+                                <li><i class="fas fa-check"></i> Цена: от 4.6 млн руб.</li>
+                                <li><i class="fas fa-check"></i> Биосферный заповедник</li>
+                                <li><i class="fas fa-check"></i> Сосны до 15 метров</li>
+                                <li><i class="fas fa-check"></i> 45 минут от МКАД</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary-custom w-100" data-village="Green Park">Узнать
-                                подробнее</a>
+
+                            <div class="village-price">от 4.6 млн ₽</div>
+                            <button class="village-cta" data-village="Green Park">Узнать подробнее</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="text-center mt-5">
-                <a href="#quiz" class="btn btn-outline-custom">Не можете выбрать? Получите персональную рекомендацию</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Infrastructure Section -->
-    <section id="infrastructure" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title">Что входит в каждый посёлок</h2>
-                <p class="section-subtitle">Полная инфраструктура без доплат</p>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h4 class="card-title">
-                                <i class="fas fa-bolt text-primary me-2"></i>
-                                Коммуникации
-                            </h4>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Электричество (подключено)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Газ (магистральный)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Водоснабжение (центральное)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Канализация (центральная)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Интернет (высокоскоростной)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Дороги (асфальтированные)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h4 class="card-title">
-                                <i class="fas fa-tree text-primary me-2"></i>
-                                Природные ресурсы
-                            </h4>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Лесные массивы (хвойные и лиственные)
-                                </li>
-                                <li><i class="fas fa-check text-success me-2"></i>Реки и озера (для отдыха и рыбалки)
-                                </li>
-                                <li><i class="fas fa-check text-success me-2"></i>Пляжи (оборудованные)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Родники и источники</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Грибные и ягодные места</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h4 class="card-title">
-                                <i class="fas fa-users text-primary me-2"></i>
-                                Социальная инфраструктура
-                            </h4>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Детские площадки</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Спортивные комплексы</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Фитнес-центры</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Банные комплексы</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Рестораны и кафе</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Медицинские пункты</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h4 class="card-title">
-                                <i class="fas fa-shield-alt text-primary me-2"></i>
-                                Безопасность
-                            </h4>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Круглосуточная охрана</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Видеонаблюдение</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Контроль доступа</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Сервисная компания</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Аварийные службы</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center mt-4">
-                <a href="#contact" class="btn btn-primary-custom">Получить полную спецификацию</a>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#quiz" class="btn-primary-custom">Не можете выбрать? Получите рекомендацию</a>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-5 bg-light">
+    <!-- Social Proof Section -->
+    <section class="social-proof section" id="social-proof">
         <div class="container">
-            <div class="text-center mb-5">
+            <div class="text-center mb-5" data-aos="fade-up">
                 <h2 class="section-title">Результаты наших клиентов</h2>
-                <p class="section-subtitle">3500+ довольных покупателей за 20+ лет работы</p>
+                <p class="section-subtitle">3500+ семей уже живут в наших посёлках</p>
             </div>
 
-            <div class="row">
-                <div class="col-lg-4 mb-4">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="testimonial-card">
-                        <div class="testimonial-avatar"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/beketovo/dsc04672_800x800_5a7.jpg')">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <h5>Семья Ивановых</h5>
-                        <p class="text-muted">Green Forest, 2022 год</p>
-                        <p>"Выбрали Green Forest за близость к заповеднику. Дети в восторге от озер и спортивных
-                            площадок. 45 минут до работы - идеально. Рассрочка без процентов помогла не откладывать
-                            покупку."</p>
-                        <div class="text-warning">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                        <p class="testimonial-content">"Переехали в Green Forest год назад. Дети дышат чистым воздухом,
+                            у нас есть свой участок с соснами. Дорога до работы 45 минут, но это того стоит.
+                            Инфраструктура отличная — есть всё для жизни."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">АС</div>
+                            <div class="testimonial-info">
+                                <h5>Анна и Михаил Соколовы</h5>
+                                <p>Семья с двумя детьми, посёлок Green Forest</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-4 mb-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
                     <div class="testimonial-card">
-                        <div class="testimonial-avatar"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/River/5240209518640619293_800x800_5a7.jpg')">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <h5>Александр Петров</h5>
-                        <p class="text-muted">Shelkovo Eco Club, 2023 год</p>
-                        <p>"Панорамный вид на реку - мечта сбылась. Инфраструктура на высоте, все коммуникации
-                            подключены. Рыбалка прямо у дома. Инвестиция окупилась за 2 года."</p>
-                        <div class="text-warning">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                        <p class="testimonial-content">"Купил участок в Shelkovo как инвестицию. За год стоимость
+                            выросла на 15%. Посёлок развивается, инфраструктура улучшается. Отличное вложение средств."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ДП</div>
+                            <div class="testimonial-info">
+                                <h5>Дмитрий Петров</h5>
+                                <p>Инвестор, посёлок Shelkovo Eco Club</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-4 mb-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
                     <div class="testimonial-card">
-                        <div class="testimonial-avatar"
-                            style="background-image: url('assets/cache_image/assets/upload/gallery/PR/park-dlya-progulok-i-otdyixa_800x800_5a7.jpg')">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <h5>Мария Сидорова</h5>
-                        <p class="text-muted">White Park, 2023 год</p>
-                        <p>"Безопасность - главное для нас. Своя охрана, видеонаблюдение. Дети гуляют без присмотра.
-                            Березовый лес создает особую атмосферу. Рассрочка без процентов - отличное предложение."</p>
-                        <div class="text-warning">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                        <p class="testimonial-content">"Живу в White Park уже 3 года. Тишина, покой, берёзовый лес.
+                            Охрана работает отлично, сервис на высоте. Рекомендую всем, кто хочет спокойную жизнь."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ЕК</div>
+                            <div class="testimonial-info">
+                                <h5>Елена Козлова</h5>
+                                <p>Пенсионерка, посёлок White Park</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Stats -->
-            <div class="stats-section">
-                <div class="container">
-                    <div class="row text-center">
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">3500+</div>
-                            <div>Довольных клиентов</div>
-                        </div>
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">20+</div>
-                            <div>Лет на рынке</div>
-                        </div>
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">30+</div>
-                            <div>Реализованных поселков</div>
-                        </div>
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">8+</div>
-                            <div>Поселков в продаже</div>
-                        </div>
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">45</div>
-                            <div>Минут от МКАД</div>
-                        </div>
-                        <div class="col-lg-2 col-md-4 col-6 mb-4">
-                            <div class="stat-number">0%</div>
-                            <div>Рассрочка</div>
-                        </div>
-                    </div>
+            <div class="stats-grid" data-aos="fade-up">
+                <div class="stat-item">
+                    <div class="stat-number">3500+</div>
+                    <div class="stat-label">Счастливых жителей</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Посёлков с 2003 года</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Доступных вариантов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Минут от МКАД</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Quiz Section -->
-    <section id="quiz" class="quiz-section">
+    <section class="quiz section" id="quiz">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title">Поможем выбрать идеальный посёлок за 1 минуту</h2>
-                <p class="section-subtitle">Ответьте на 5 вопросов — получите 3 персональные рекомендации</p>
-            </div>
-
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="quiz-progress">
-                        <div class="quiz-progress-bar" id="quiz-progress" style="width: 20%"></div>
-                    </div>
+                    <div class="quiz-container" data-aos="fade-up">
+                        <div class="text-center mb-4">
+                            <h2>Поможем выбрать за 1 минуту</h2>
+                            <p class="lead">5 вопросов → 3 рекомендации</p>
+                        </div>
 
-                    <div class="quiz-step active" id="step-1">
-                        <h4 class="mb-4">1/5. Цель приобретения участка?</h4>
-                        <div class="quiz-option" data-value="dacha">
-                            <strong>Для дачи</strong>
-                            <p class="text-muted mb-0">Выходные и отпуск на природе</p>
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" style="width: 20%"></div>
                         </div>
-                        <div class="quiz-option" data-value="living">
-                            <strong>Для постоянного проживания</strong>
-                            <p class="text-muted mb-0">Переезжаем за город навсегда</p>
-                        </div>
-                        <div class="quiz-option" data-value="investment">
-                            <strong>Инвестирование</strong>
-                            <p class="text-muted mb-0">Покупка для будущей продажи</p>
-                        </div>
-                    </div>
 
-                    <div class="quiz-step" id="step-2">
-                        <h4 class="mb-4">2/5. Желаемая площадь участка?</h4>
-                        <div class="quiz-option" data-value="small">
-                            <strong>До 10 соток</strong>
-                            <p class="text-muted mb-0">Компактный участок для небольшой семьи</p>
+                        <div class="quiz-step active" data-step="1">
+                            <h3 class="quiz-question">1/5. Какой у вас бюджет?</h3>
+                            <ul class="quiz-options">
+                                <li class="quiz-option" data-value="budget-low">До 3 млн рублей</li>
+                                <li class="quiz-option" data-value="budget-medium">3-5 млн рублей</li>
+                                <li class="quiz-option" data-value="budget-high">Свыше 5 млн рублей</li>
+                            </ul>
                         </div>
-                        <div class="quiz-option" data-value="medium">
-                            <strong>От 10 до 15 соток</strong>
-                            <p class="text-muted mb-0">Стандартный размер для комфорта</p>
-                        </div>
-                        <div class="quiz-option" data-value="large">
-                            <strong>Более 15 соток</strong>
-                            <p class="text-muted mb-0">Просторный участок для большой семьи</p>
-                        </div>
-                        <div class="quiz-option" data-value="undecided">
-                            <strong>Пока не определился</strong>
-                            <p class="text-muted mb-0">Нужна консультация специалиста</p>
-                        </div>
-                    </div>
 
-                    <div class="quiz-step" id="step-3">
-                        <h4 class="mb-4">3/5. В какой период вы хотите приобрести участок?</h4>
-                        <div class="quiz-option" data-value="month">
-                            <strong>В течение месяца</strong>
-                            <p class="text-muted mb-0">Срочная покупка</p>
+                        <div class="quiz-step" data-step="2">
+                            <h3 class="quiz-question">2/5. Что для вас важнее?</h3>
+                            <ul class="quiz-options">
+                                <li class="quiz-option" data-value="nature">Природа и экология</li>
+                                <li class="quiz-option" data-value="infrastructure">Инфраструктура и сервис</li>
+                                <li class="quiz-option" data-value="investment">Инвестиционная привлекательность</li>
+                            </ul>
                         </div>
-                        <div class="quiz-option" data-value="quarter">
-                            <strong>В течение 3-4 месяцев</strong>
-                            <p class="text-muted mb-0">Планируемая покупка</p>
-                        </div>
-                        <div class="quiz-option" data-value="undecided-time">
-                            <strong>Пока не определился</strong>
-                            <p class="text-muted mb-0">Изучаю варианты</p>
-                        </div>
-                    </div>
 
-                    <div class="quiz-step" id="step-4">
-                        <h4 class="mb-4">4/5. Какой участок хотите?</h4>
-                        <div class="quiz-option" data-value="meadow">
-                            <strong>Луговой участок</strong>
-                            <p class="text-muted mb-0">Открытое пространство</p>
+                        <div class="quiz-step" data-step="3">
+                            <h3 class="quiz-question">3/5. Какой отдых предпочитаете?</h3>
+                            <ul class="quiz-options">
+                                <li class="quiz-option" data-value="sport">Спорт и активность</li>
+                                <li class="quiz-option" data-value="family">Семейный отдых</li>
+                                <li class="quiz-option" data-value="calm">Спокойный отдых</li>
+                            </ul>
                         </div>
-                        <div class="quiz-option" data-value="forest">
-                            <strong>Участок с деревьями</strong>
-                            <p class="text-muted mb-0">Лесной участок</p>
-                        </div>
-                        <div class="quiz-option" data-value="water">
-                            <strong>Участок у воды</strong>
-                            <p class="text-muted mb-0">Река или озеро рядом</p>
-                        </div>
-                        <div class="quiz-option" data-value="undecided-type">
-                            <strong>Пока не определился</strong>
-                            <p class="text-muted mb-0">Нужна помощь в выборе</p>
-                        </div>
-                    </div>
 
-                    <div class="quiz-step" id="step-5">
-                        <h4 class="mb-4">5/5. Что для вас особенно важно?</h4>
-                        <div class="quiz-option" data-value="nature">
-                            <strong>Природная красота и покой</strong>
-                            <p class="text-muted mb-0">Лес, река, тишина</p>
+                        <div class="quiz-step" data-step="4">
+                            <h3 class="quiz-question">4/5. Когда планируете покупку?</h3>
+                            <ul class="quiz-options">
+                                <li class="quiz-option" data-value="month">В течение месяца</li>
+                                <li class="quiz-option" data-value="quarter">3-6 месяцев</li>
+                                <li class="quiz-option" data-value="considering">Пока рассматриваю</li>
+                            </ul>
                         </div>
-                        <div class="quiz-option" data-value="infrastructure">
-                            <strong>Городская инфраструктура</strong>
-                            <p class="text-muted mb-0">Магазины, школы, больницы рядом</p>
-                        </div>
-                        <div class="quiz-option" data-value="investment">
-                            <strong>Инвестиционная привлекательность</strong>
-                            <p class="text-muted mb-0">Рост стоимости недвижимости</p>
-                        </div>
-                        <div class="quiz-option" data-value="undecided-important">
-                            <strong>Пока не определился</strong>
-                            <p class="text-muted mb-0">Нужна консультация</p>
-                        </div>
-                    </div>
 
-                    <div class="quiz-step" id="results" style="display: none;">
-                        <h4 class="mb-4">Ваши персональные рекомендации:</h4>
-                        <div id="quiz-results"></div>
-                        <div class="text-center mt-4">
-                            <a href="#contact" class="btn btn-primary-custom">Получить консультацию</a>
+                        <div class="quiz-step" data-step="5">
+                            <h3 class="quiz-question">5/5. Оставьте телефон для результата</h3>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Ваше имя" id="quiz-name">
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="+7 (___) ___-__-__" id="quiz-phone">
+                            </div>
+                            <button class="btn-submit" id="quiz-submit">Получить рекомендации</button>
                         </div>
-                    </div>
-
-                    <div class="text-center mt-4">
-                        <button class="btn btn-primary-custom" id="quiz-next" style="display: none;">Следующий
-                            вопрос</button>
-                        <button class="btn btn-primary-custom" id="quiz-start">Начать подбор</button>
                     </div>
                 </div>
             </div>
@@ -1183,169 +1514,150 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="py-5">
+    <section class="faq section" id="faq">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="section-title">Ответы на важные вопросы</h2>
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" style="color: #000;">Ответы на вопросы</h2>
                 <p class="section-subtitle">Не нашли ответ? Напишите нам</p>
             </div>
 
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Не слишком ли дорого?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="faq-question">
+                            <h5>Слишком дорого для нас</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            Цена от 2.6 млн включает полную инфраструктуру. Рассрочка без процентов делает покупку
-                            доступной. Земля в экологически чистых районах только дорожает.
+                            <p>У нас есть участки от 2.3 млн рублей с рассрочкой без %. Это дешевле квартиры в Москве,
+                                но с собственной землёй и домом.</p>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            А если инфраструктура не будет готова?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="faq-question">
+                            <h5>Боюсь, что обманут</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            Все коммуникации уже подключены. Мы работаем с 2003 года и построили 30+ поселков.
-                            Гарантируем полную инфраструктуру.
+                            <p>Мы работаем с 2003 года, у нас 3500+ довольных клиентов. Все документы в порядке, есть
+                                гарантии и сервисная компания.</p>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            45 минут - это не слишком далеко?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="faq-question">
+                            <h5>Далеко от города</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            45 минут до МКАД - оптимальное расстояние. Ближе - дороже и шумнее. Дальше - неудобно для
-                            ежедневных поездок.
+                            <p>Всего 45 минут от МКАД по хорошим дорогам. Многие наши клиенты ездят на работу каждый
+                                день и довольны.</p>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Чем отличается Green Forest от Shelkovo Eco Club?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="faq-question">
+                            <h5>Нет инфраструктуры</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            Green Forest - заповедная зона с полной инфраструктурой. Shelkovo Eco Club - панорамные виды
-                            на реку. Оба в 45 мин от МКАД.
+                            <p>В каждом посёлке есть свет, вода, газ, асфальт, интернет. Плюс рестораны, SPA, фитнес,
+                                детские площадки, пляжи.</p>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Какой поселок подходит для семьи с детьми?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+                        <div class="faq-question">
+                            <h5>Чем отличается Shelkovo от Green Forest?</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            Green Forest - детские площадки, спорт, безопасность. White Park - экосистемный подход,
-                            охрана. Оба идеальны для семей.
+                            <p>Shelkovo — эко-посёлок у реки с активным отдыхом. Green Forest — лесной посёлок у
+                                заповедника с развитой инфраструктурой.</p>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Как оформить рассрочку без процентов?
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
+                        <div class="faq-question">
+                            <h5>Какой посёлок для семьи с детьми?</h5>
+                            <i class="fas fa-plus faq-icon"></i>
                         </div>
                         <div class="faq-answer">
-                            Простое оформление через банки-партнеры. Первый взнос от 30%. Без скрытых платежей.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Можно ли продать участок в будущем?
-                        </div>
-                        <div class="faq-answer">
-                            Да, участки в готовых поселках с инфраструктурой всегда в цене. Цены на землю в Подмосковье
-                            растут.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFAQ(this)">
-                            <i class="fas fa-chevron-down me-2"></i>
-                            Что делать, если не подходит ни один поселок?
-                        </div>
-                        <div class="faq-answer">
-                            Мы поможем подобрать индивидуальное решение. У нас есть участки в разных локациях.
+                            <p>Рекомендуем Green Forest или Shelkovo — там есть детские площадки, безопасность, развитая
+                                инфраструктура.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="text-center mt-4">
-                <a href="#contact" class="btn btn-outline-custom">Задать свой вопрос</a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Form Section -->
-    <section id="contact" class="form-section">
+    <!-- CTA Section -->
+    <section class="cta section" id="cta">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h2 class="text-white mb-4">Забронируйте участок со скидкой</h2>
-                    <p class="text-white mb-4">До конца месяца максимальная скидка на загородную мечту</p>
-                    <ul class="list-unstyled text-white">
-                        <li class="mb-2"><i class="fas fa-check me-2"></i>Участки от 2.6 млн с полной инфраструктурой
-                        </li>
-                        <li class="mb-2"><i class="fas fa-check me-2"></i>8+ поселков на выбор</li>
-                        <li class="mb-2"><i class="fas fa-check me-2"></i>Рассрочка без процентов и ипотека</li>
-                    </ul>
-                </div>
-                <div class="col-lg-6">
-                    <div class="bg-white p-4 rounded">
-                        <h4 class="mb-3">Получить презентацию</h4>
-                        <form id="contact-form">
-                            <div class="mb-3">
-                                <input type="text" class="form-control form-control-custom" name="name"
-                                    placeholder="Ваше имя*" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="tel" class="form-control form-control-custom" name="phone"
-                                    placeholder="Контактный телефон*" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="email" class="form-control form-control-custom" name="email"
-                                    placeholder="Email (необязательно)">
-                            </div>
-                            <div class="mb-3">
-                                <select class="form-control form-control-custom" name="village">
-                                    <option value="">Выберите поселок</option>
-                                    <option value="Shelkovo Eco Club">Shelkovo Eco Club</option>
-                                    <option value="Green Forest">Green Forest</option>
-                                    <option value="River Park">River Park</option>
-                                    <option value="Greenwood">Greenwood</option>
-                                    <option value="River Wood">River Wood</option>
-                                    <option value="White Park">White Park</option>
-                                    <option value="Beketovo Park">Beketovo Park</option>
-                                    <option value="Panorama River">Panorama River</option>
-                                    <option value="Green Park">Green Park</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="form-control form-control-custom" name="comment" rows="3"
-                                    placeholder="Дополнительные пожелания"></textarea>
-                            </div>
-                            <div class="mb-3">
+            <div class="cta-content" data-aos="fade-up">
+                <h2>Получите скидку до конца месяца</h2>
+                <p class="lead">Вам перезвонят в течение 5 минут и ответят на все вопросы</p>
+
+                <ul class="cta-features">
+                    <li><i class="fas fa-check"></i> Максимальная скидка на покупку</li>
+                    <li><i class="fas fa-check"></i> 8 посёлков на выбор</li>
+                    <li><i class="fas fa-check"></i> Рассрочка без % и ипотека</li>
+                </ul>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="form-container">
+                            <form id="main-form">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" name="name" placeholder="Ваше имя" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="tel" class="form-control" name="phone" placeholder="+7 (___) ___-__-__"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="email" class="form-control" name="email"
+                                        placeholder="Email (необязательно)">
+                                </div>
+
+                                <div class="form-group">
+                                    <select class="form-control" name="village">
+                                        <option value="">Выберите интересующий посёлок</option>
+                                        <option value="Shelkovo Eco Club">Shelkovo Eco Club</option>
+                                        <option value="Green Forest">Green Forest</option>
+                                        <option value="River Park">River Park</option>
+                                        <option value="Greenwood">Greenwood</option>
+                                        <option value="River Wood">River Wood</option>
+                                        <option value="White Park">White Park</option>
+                                        <option value="Beketovo Park">Beketovo Park</option>
+                                        <option value="Green Park">Green Park</option>
+                                        <option value="Green River">Green River</option>
+                                        <option value="Пока не определился">Пока не определился</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <textarea class="form-control" name="comment" rows="3"
+                                        placeholder="Комментарий (необязательно)"></textarea>
+                                </div>
+
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="privacy" required>
                                     <label class="form-check-label" for="privacy">
-                                        Я согласен(а) на обработку персональных данных
+                                        Согласие на обработку персональных данных
                                     </label>
                                 </div>
-                            </div>
-                            <button type="submit" class="btn btn-primary-custom w-100">Получить презентацию</button>
-                        </form>
-                        <div class="text-center mt-3">
-                            <small class="text-muted">Перезвоним за 5 минут • Без спама и навязывания</small>
+
+                                <button type="submit" class="btn-submit">Получить скидку</button>
+
+                                <div class="text-center mt-3">
+                                    <small class="text-muted">Перезвоним за 5 минут • Без спама и навязывания</small>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -1354,76 +1666,89 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-5">
+    <footer class="footer" id="contacts">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h5 class="text-white">Земля МО</h5>
-                    <p class="text-light">Коттеджные посёлки у леса и озера от 2.6 млн • 45 мин от МКАД</p>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="text-white"><i class="fab fa-telegram fa-lg"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-vk fa-lg"></i></a>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>Девелопмент Групп «Земля МО»</h5>
+                    <p>С 2003 года создаём комфортную загородную жизнь для 3500+ семей в 30+ посёлках Подмосковья.</p>
+                    <div class="mt-3">
+                        <a href="tel:+79587569326" class="phone-link">
+                            <i class="fas fa-phone"></i> 8 (958) 756-93-26
+                        </a>
                     </div>
                 </div>
-                <div class="col-lg-4 mb-4">
-                    <h6 class="text-white">Посёлки</h6>
+
+                <div class="col-lg-2">
+                    <h5>Посёлки</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#villages" class="text-light text-decoration-none">Shelkovo Eco Club</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">Green Forest</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">River Park</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">Greenwood</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">River Wood</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">White Park</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">Beketovo Park</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">Panorama River</a></li>
-                        <li><a href="#villages" class="text-light text-decoration-none">Green Park</a></li>
+                        <li><a href="#catalog">Все посёлки</a></li>
+                        <li><a href="#catalog">Лесные</a></li>
+                        <li><a href="#catalog">Речные</a></li>
+                        <li><a href="#catalog">Эко-посёлки</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-4 mb-4">
-                    <h6 class="text-white">Контакты</h6>
-                    <p class="text-light mb-2">
-                        <i class="fas fa-phone me-2"></i>
-                        <a href="tel:+74951234567" class="text-light text-decoration-none">+7 (495) 123-45-67</a>
-                    </p>
-                    <p class="text-light mb-2">
-                        <i class="fas fa-envelope me-2"></i>
-                        <a href="mailto:info@poselki-zmo.ru"
-                            class="text-light text-decoration-none">info@poselki-zmo.ru</a>
-                    </p>
-                    <p class="text-light">
-                        <i class="fas fa-map-marker-alt me-2"></i>
-                        142253, Россия, Московская область,<br>
-                        г. Серпухов, п. Большевик, ул.Ленина, д. 108
-                    </p>
+
+                <div class="col-lg-2">
+                    <h5>Услуги</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#social-proof">Отзывы</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#quiz">Подбор</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="tel:+79587569326">Телефон</a></li>
+                        <li><a href="mailto:info@poselki-zmo.ru">Email</a></li>
+                        <li><a href="#cta">Заказать звонок</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <h5>Документы</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="assets/upload/pdf/policy.pdf" target="_blank">Политика конфиденциальности</a></li>
+                        <li><a href="#">Соглашение</a></li>
+                    </ul>
                 </div>
             </div>
-            <hr class="my-4 border-light">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="text-light mb-0">
-                        © 2025 ИП ЛЕПЕШКИНА ДИНА ВЛАДИМИРОВНА<br>
-                        ИНН 504309653165 ОГРН 320508100443603
-                    </p>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <a href="assets/upload/pdf/policy.pdf" target="_blank"
-                        class="text-light text-decoration-none me-3">Политика конфиденциальности</a>
-                    <a href="#" class="text-light text-decoration-none">Пользовательское соглашение</a>
-                </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Девелопмент Групп «Земля МО». Все права защищены.</p>
             </div>
         </div>
     </footer>
 
+    <!-- Additional CSS -->
+    <link href="assets/css/landing-optimized.css" rel="stylesheet">
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.2.2/wow.min.js"></script>
-    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
-    <script src="assets/js/landing.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/landing-enhanced.js"></script>
 
     <script>
-        // Initialize WOW.js
-        new WOW().init();
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
 
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1440,196 +1765,207 @@
         });
 
         // Filter functionality
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                // Remove active class from all buttons
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                // Add active class to clicked button
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const villageItems = document.querySelectorAll('.village-item');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
                 this.classList.add('active');
 
                 const filter = this.getAttribute('data-filter');
-                const villages = document.querySelectorAll('.village-item');
 
-                villages.forEach(village => {
-                    if (filter === 'all') {
-                        village.style.display = 'block';
-                    } else if (filter === 'business') {
-                        village.style.display = village.getAttribute('data-category').includes('business') ? 'block' : 'none';
-                    } else if (filter === 'eco') {
-                        village.style.display = village.getAttribute('data-category').includes('eco') ? 'block' : 'none';
-                    } else if (filter === 'forest') {
-                        village.style.display = village.getAttribute('data-category').includes('forest') ? 'block' : 'none';
-                    } else if (filter === 'river') {
-                        village.style.display = village.getAttribute('data-category').includes('river') ? 'block' : 'none';
-                    } else if (filter === 'price-low') {
-                        village.style.display = village.getAttribute('data-price') === 'low' ? 'block' : 'none';
-                    } else if (filter === 'price-high') {
-                        village.style.display = village.getAttribute('data-price') === 'high' ? 'block' : 'none';
+                villageItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category').includes(filter)) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        item.style.display = 'none';
                     }
                 });
+            });
+        });
+
+        // Village card CTA buttons
+        document.querySelectorAll('.village-cta').forEach(button => {
+            button.addEventListener('click', function () {
+                const village = this.getAttribute('data-village');
+                // Scroll to CTA section
+                document.getElementById('cta').scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Pre-fill village selection
+                setTimeout(() => {
+                    const villageSelect = document.querySelector('select[name="village"]');
+                    if (villageSelect) {
+                        villageSelect.value = village;
+                    }
+                }, 500);
             });
         });
 
         // Quiz functionality
         let currentStep = 1;
         const totalSteps = 5;
-        let quizAnswers = {};
+        const quizAnswers = {};
 
-        document.getElementById('quiz-start').addEventListener('click', function () {
-            this.style.display = 'none';
-            document.getElementById('quiz-next').style.display = 'inline-block';
-            document.getElementById('step-1').classList.add('active');
-        });
+        function updateQuizProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.querySelector('.quiz-progress-bar').style.width = progress + '%';
+        }
 
+        function showQuizStep(step) {
+            document.querySelectorAll('.quiz-step').forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+        }
+
+        function nextQuizStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showQuizStep(currentStep);
+                updateQuizProgress();
+            }
+        }
+
+        // Quiz option selection
         document.querySelectorAll('.quiz-option').forEach(option => {
             option.addEventListener('click', function () {
-                // Remove selected class from all options in current step
-                const currentStepElement = document.querySelector('.quiz-step.active');
-                currentStepElement.querySelectorAll('.quiz-option').forEach(opt => {
+                // Remove selected class from siblings
+                this.parentNode.querySelectorAll('.quiz-option').forEach(opt => {
                     opt.classList.remove('selected');
                 });
                 // Add selected class to clicked option
                 this.classList.add('selected');
 
                 // Store answer
-                const stepId = currentStepElement.id;
-                const value = this.getAttribute('data-value');
-                quizAnswers[stepId] = value;
+                const question = this.closest('.quiz-step').querySelector('.quiz-question').textContent;
+                quizAnswers[question] = this.getAttribute('data-value');
 
-                // Show next button
-                document.getElementById('quiz-next').style.display = 'inline-block';
+                // Auto-advance after short delay
+                setTimeout(() => {
+                    nextQuizStep();
+                }, 500);
             });
         });
 
-        document.getElementById('quiz-next').addEventListener('click', function () {
-            if (currentStep < totalSteps) {
-                // Hide current step
-                document.getElementById(`step-${currentStep}`).classList.remove('active');
-                // Show next step
-                currentStep++;
-                document.getElementById(`step-${currentStep}`).classList.add('active');
+        // Quiz form submission
+        document.getElementById('quiz-submit').addEventListener('click', function () {
+            const name = document.getElementById('quiz-name').value;
+            const phone = document.getElementById('quiz-phone').value;
 
-                // Update progress bar
-                const progress = (currentStep / totalSteps) * 100;
-                document.getElementById('quiz-progress').style.width = progress + '%';
-
-                // Hide next button until option is selected
-                this.style.display = 'none';
-            } else {
-                // Show results
-                showQuizResults();
+            if (!name || !phone) {
+                alert('Пожалуйста, заполните все поля');
+                return;
             }
-        });
 
-        function showQuizResults() {
-            document.getElementById(`step-${currentStep}`).classList.remove('active');
-            document.getElementById('results').style.display = 'block';
-            document.getElementById('quiz-next').style.display = 'none';
+            // Here you would typically send the data to your server
+            alert('Спасибо! Мы свяжемся с вами в течение 5 минут с персональными рекомендациями.');
 
-            // Generate recommendations based on answers
-            const results = generateRecommendations(quizAnswers);
-            const resultsContainer = document.getElementById('quiz-results');
-
-            results.forEach(result => {
-                const resultCard = document.createElement('div');
-                resultCard.className = 'result-card';
-                resultCard.innerHTML = `
-                    <div class="result-title">${result.title}</div>
-                    <div class="result-description">${result.description}</div>
-                    <ul class="result-features">
-                        ${result.features.map(feature => `<li>${feature}</li>`).join('')}
-                    </ul>
-                    <a href="#contact" class="btn btn-primary-custom" data-village="${result.title}">Узнать подробнее</a>
-                `;
-                resultsContainer.appendChild(resultCard);
+            // Reset quiz
+            currentStep = 1;
+            showQuizStep(1);
+            updateQuizProgress();
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
             });
-        }
-
-        function generateRecommendations(answers) {
-            const recommendations = [];
-
-            // Simple recommendation logic based on answers
-            if (answers['step-1'] === 'living' || answers['step-1'] === 'dacha') {
-                recommendations.push({
-                    title: 'Green Forest',
-                    description: 'Идеально для семей с детьми. Заповедная зона с полной инфраструктурой.',
-                    features: ['Детские площадки', 'Спорт и фитнес', 'Озеро с пляжем', 'Безопасность']
-                });
-            }
-
-            if (answers['step-4'] === 'water' || answers['step-5'] === 'nature') {
-                recommendations.push({
-                    title: 'Shelkovo Eco Club',
-                    description: 'Панорамные виды на реку и озеро. Хвойный лес и природная красота.',
-                    features: ['Панорамные виды', 'Река и озера', 'Хвойный лес', 'Рассрочка без %']
-                });
-            }
-
-            if (answers['step-5'] === 'infrastructure') {
-                recommendations.push({
-                    title: 'Beketovo Park',
-                    description: 'Удобная транспортная доступность и полная инфраструктура.',
-                    features: ['Удобная доступность', 'Служба безопасности', 'Полная инфраструктура', '45 мин от МКАД']
-                });
-            }
-
-            // Default recommendations if no specific match
-            if (recommendations.length === 0) {
-                recommendations.push({
-                    title: 'River Park',
-                    description: 'Новый проект всего в 5 минутах от МКАД с рекой и лесом.',
-                    features: ['5 мин от МКАД', 'Река и лес', 'Единый стиль', 'Ипотека и рассрочка']
-                });
-            }
-
-            return recommendations;
-        }
+            document.getElementById('quiz-name').value = '';
+            document.getElementById('quiz-phone').value = '';
+        });
 
         // FAQ functionality
-        function toggleFAQ(element) {
-            const answer = element.nextElementSibling;
-            const icon = element.querySelector('i');
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function () {
+                const faqItem = this.closest('.faq-item');
+                const isActive = faqItem.classList.contains('active');
 
-            if (answer.classList.contains('show')) {
-                answer.classList.remove('show');
-                icon.classList.remove('fa-chevron-up');
-                icon.classList.add('fa-chevron-down');
-            } else {
-                answer.classList.add('show');
-                icon.classList.remove('fa-chevron-down');
-                icon.classList.add('fa-chevron-up');
-            }
-        }
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
 
         // Form submission
-        document.getElementById('contact-form').addEventListener('submit', function (e) {
+        document.getElementById('main-form').addEventListener('submit', function (e) {
             e.preventDefault();
 
-            // Get form data
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
 
-            // Simple validation
+            // Basic validation
             if (!data.name || !data.phone) {
                 alert('Пожалуйста, заполните обязательные поля');
                 return;
             }
 
-            // Simulate form submission
-            alert('Спасибо! Мы свяжемся с вами в течение 5 минут.');
+            if (!document.getElementById('privacy').checked) {
+                alert('Пожалуйста, согласитесь на обработку персональных данных');
+                return;
+            }
+
+            // Here you would typically send the data to your server
+            alert('Спасибо за заявку! Мы свяжемся с вами в течение 5 минут.');
+
+            // Reset form
             this.reset();
         });
 
-        // Village card click tracking
-        document.querySelectorAll('[data-village]').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const village = this.getAttribute('data-village');
-                // Pre-fill form with selected village
-                const villageSelect = document.querySelector('select[name="village"]');
-                if (villageSelect) {
-                    villageSelect.value = village;
+        // Phone input formatting
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', function () {
+                let value = this.value.replace(/\D/g, '');
+                if (value.length > 0) {
+                    if (value.length <= 1) {
+                        value = '+7 (' + value;
+                    } else if (value.length <= 4) {
+                        value = '+7 (' + value.slice(1);
+                    } else if (value.length <= 7) {
+                        value = '+7 (' + value.slice(1, 4) + ') ' + value.slice(4);
+                    } else if (value.length <= 9) {
+                        value = '+7 (' + value.slice(1, 4) + ') ' + value.slice(4, 7) + '-' + value.slice(7);
+                    } else {
+                        value = '+7 (' + value.slice(1, 4) + ') ' + value.slice(4, 7) + '-' + value.slice(7, 9) + '-' + value.slice(9, 11);
+                    }
+                }
+                this.value = value;
+            });
+        });
+
+        // Loading states for buttons
+        document.querySelectorAll('button[type="submit"], .btn-submit').forEach(button => {
+            button.addEventListener('click', function () {
+                this.classList.add('loading');
+                setTimeout(() => {
+                    this.classList.remove('loading');
+                }, 2000);
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                 }
             });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
         });
     </script>
 </body>
